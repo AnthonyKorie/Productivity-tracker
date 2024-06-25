@@ -1,0 +1,91 @@
+{% extends "includes/base.html" %} {% block content %}
+
+<div class="row">
+  <div class="col s12 m12">
+    <div class="card darken-1">
+      <div class="card-content">
+        <form action="/setTime" method="POST">
+          {% csrf_token %}
+          <span class="card-title"
+            >Select Time Interval For Focus Mode :
+            <button type="submit" class="right waves-effect waves-light btn" onclick="showAlert()">
+              Apply Changes
+            </button></span
+          >
+          <div class="row">
+            <div class="input-field col s6">
+              <input id="start_time" value="{{start_time}}" type="text" class="timepicker" name="start_time" required>
+              <label for="start_time">Enter Start Time</label>
+            </div>
+            <div class="input-field col s6">
+              <input id="end_time" type="text" value="{{end_time}}" class="timepicker" name="end_time" required>
+              <label for="end_time">Enter End Time</label>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col s12 m12">
+    <div class="card darken-1">
+      <div class="card-content">
+        <form action="" method="POST">
+          {% csrf_token %}
+          <span class="card-title"
+            >Select Applications to be Restricted in Focus Mode :
+            <button type="submit" class="right waves-effect waves-light btn">
+              Apply Filters
+            </button></span
+          >
+          <table class="responsive-table striped">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Application Name</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for app in apps %}
+              <tr>
+                <th scope="row">
+                  <p>
+                    <label>
+                      <input type="checkbox" name="filters" value="{{app}}" 
+                      {% if app in selectedApp %} checked {% endif %} />
+                      <span></span>
+                    </label>
+                  </p>
+                </th>
+                <td>{{app}} </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    let elems = document.querySelectorAll('.timepicker');
+    let options = {
+      twelveHour: false
+    }
+    let instances = M.Timepicker.init(elems, options);
+  });
+
+  function showAlert() {
+    Swal.fire(
+      'Congratulations !',
+      'Focus mode has been scheduled !',
+      'success'
+    )
+  }
+
+</script>
+{% endblock content %}
