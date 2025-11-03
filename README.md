@@ -1,0 +1,25 @@
+# Productivity tracker
+[![WSoC Status](https://img.shields.io/badge/WSoC-2020-green)](https://wsoc.oscvitap.org)
+[![WSoC Status](https://img.shields.io/badge/WSoC-2021-blue)](https://wsoc.oscvitap.org)
+
+
+<p align="center">
+    <img src="assets\Logo.PNG" alt="Logo" width = "500px">
+    <br>Application to help you stay focused and productive.
+</p>
+
+## About
+### Project
+
+Productivity tracker is an application built to help people stay focused on their tasks by
+monitoring their activity. \
+Applications and tools used can be deemed productive or not
+based on both user preferences as well as the default settings. Users can also
+customize the level of data they want to share.
+
+The application specifically focuses on analytics, that is, statistics of the data collected
+will be displayed for user to see and download.
+
+## License 
+
+Productivity-tracker is under The MIT License. Read the [LICENSE](https://github.com/Open-Source-Community-VIT-AP/Productivity-tracker/blob/master/LICENSE) file for more information.
